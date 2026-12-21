@@ -4,12 +4,15 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"time"
 
 	api "github.com/ForbiddenR/jxapi"
 	esam "github.com/ForbiddenR/jxapi/jxesam"
 	util "github.com/ForbiddenR/jxapi/jxutil"
 )
+
+var ErrAccessVerifyFailed = errors.New("access verify failed")
 
 const readWait = 80 * time.Second
 
@@ -58,7 +61,7 @@ func AccessVerifyRequest(ctx context.Context, ticket, traceId string, request *a
 		return nil, err
 	}
 	if accessResponse.Status == 1 {
-		return accessResponse, errors.New(accessResponse.Msg)
+		return accessResponse, fmt.Errorf("%w: %s", ErrAccessVerifyFailed, accessResponse.Msg)
 	}
 	if accessResponse.Data == nil {
 		return accessResponse, errors.New("data is empty")

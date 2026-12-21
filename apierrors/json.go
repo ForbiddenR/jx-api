@@ -1,17 +1,14 @@
 package apierrors
 
+import "errors"
+
 type JsonErrorType int
 
 const (
-	// SyntaxJsonError happens when json messages fail to be parsed for grammar errors.
-	SyntaxJsonError JsonErrorType = 1
-	// RequiredJsonError happens because of a lack of necessary fields.
-	RequiredJsonError JsonErrorType = 2
-	// FormatValueJsonError happens because the values of some json fields fails to be parsed like type error or
-	// time fields' violating the RFC3339 standard etc.
-	FormatValueJsonError JsonErrorType = 3
-	// EnumValueJsonError occurs when some parsed values do not include in its enum domain.
-	EnumValueJsonError JsonErrorType = 4
+	SyntaxJsonError JsonErrorType = iota + 1
+	RequiredJsonError
+	FormatValueJsonError
+	EnumValueJsonError
 )
 
 type JsonError struct {
@@ -25,6 +22,18 @@ func (e *JsonError) Type() JsonErrorType {
 
 func (e *JsonError) Error() string {
 	return e.inner.Error()
+}
+
+func WrapJSONError(t JsonErrorType, err error) error {
+	if err == nil {
+		return nil
+	}
+	return &JsonError{t: t, inner: err}
+}
+
+func IsJSONError(err error, t JsonErrorType) bool {
+	e, ok := errors.AsType[*JsonError](err)
+	return ok && e != nil && e.t == t
 }
 
 func WrapSyntaxJsonError(err error) *JsonError {

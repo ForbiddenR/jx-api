@@ -1,31 +1,34 @@
 package apierrors
 
 import (
+	"errors"
 	"fmt"
+)
+
+var (
+	ErrCallbackOffline                = errors.New("offline")
+	ErrCallbackRequestParamsIncorrect = errors.New("request params incorrect")
+	ErrCallbackTimeout                = errors.New("timeout")
+	ErrCallbackNotImplemented         = errors.New("not implemented")
+	ErrCallbackInternalError          = errors.New("internal error")
+	ErrCallbackNotSupported           = errors.New("not supported")
+	ErrCallbackSecurityError          = errors.New("security error")
+	ErrCallbackPayloadError           = errors.New("payload error")
+	ErrCallbackGenericError           = errors.New("generic error")
 )
 
 type CallbackErrorCodeType string
 
 const (
-	// CallbackErrorCodeTypeOffline happens when the station is offline.
-	CallbackErrorCodeTypeOffline CallbackErrorCodeType = "Offline"
-	// 请求参数错误
+	CallbackErrorCodeTypeOffline                CallbackErrorCodeType = "Offline"
 	CallbackErrorCodeTypeRequestParamsIncorrect CallbackErrorCodeType = "RequestParamsIncorrect"
-	// CallbackErrorCodeTypeTimeout happens when station fails to reply the request within specified time.
-	CallbackErrorCodeTypeTimeout CallbackErrorCodeType = "Timeout"
-	// 桩回复未实现该命令
-	CallbackErrorCodeTypeNotImplemented CallbackErrorCodeType = "NotImplemented"
-	// CallbackErrorCodeTypeInternalError 桩回复内部错误
-	CallbackErrorCodeTypeInternalError CallbackErrorCodeType = "InternalError"
-	// Requested Action is recognized but not supported by the cs.
-	CallbackErrorCodeTypeNotSupported CallbackErrorCodeType = "NotSupported"
-	// CallbackErrorCodeTypeSecurityError happens when during the processing of Action a security issue occurred
-	//preventing receiver from completing the Action successfully.
-	CallbackErrorCodeTypeSecurityError CallbackErrorCodeType = "SecurityError"
-	// CallbackErrorCodeTypePayloadError happens when some error is caused by wrong payload.
-	CallbackErrorCodeTypePayloadError CallbackErrorCodeType = "PayloadError"
-	// Any other error not covered by the previous ones.
-	CallbackErrorCodeTypeGenericError CallbackErrorCodeType = "GenericError"
+	CallbackErrorCodeTypeTimeout                CallbackErrorCodeType = "Timeout"
+	CallbackErrorCodeTypeNotImplemented         CallbackErrorCodeType = "NotImplemented"
+	CallbackErrorCodeTypeInternalError          CallbackErrorCodeType = "InternalError"
+	CallbackErrorCodeTypeNotSupported           CallbackErrorCodeType = "NotSupported"
+	CallbackErrorCodeTypeSecurityError          CallbackErrorCodeType = "SecurityError"
+	CallbackErrorCodeTypePayloadError           CallbackErrorCodeType = "PayloadError"
+	CallbackErrorCodeTypeGenericError           CallbackErrorCodeType = "GenericError"
 )
 
 type CallbackError struct {

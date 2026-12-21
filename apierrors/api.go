@@ -3,10 +3,10 @@ package apierrors
 import "fmt"
 
 const (
-	FailedRequest           = "SendRequest's Error: Send request %s to url %s failed: error: %v"
-	FailedRequestMarshal    = "SendRequest's json.Marsh's Error: marshal request %v to json failed. error: %v"
-	FailedRequestSend       = "SendRequest's Do Timeout's Error: do with time failed: error: %v"
-	FailedResponseUnmarshal = "json.Unmarshal's Error: Send request: %s to url: %s, but unmarshal response: %s failed. error: %v"
+	FailedRequest           = "SendRequest's Error: Send request %s to url %s failed: error: %w"
+	FailedRequestMarshal    = "SendRequest's json.Marsh's Error: marshal request %v to json failed. error: %w"
+	FailedRequestSend       = "SendRequest's Do Timeout's Error: do with time failed: error: %w"
+	FailedResponseUnmarshal = "json.Unmarshal's Error: Send request: %s to url: %s, but unmarshal response: %s failed. error: %w"
 )
 
 func GetFailedResponseUnmarshalError(url string, req, resp []byte, err error) error {

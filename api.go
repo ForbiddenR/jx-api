@@ -38,11 +38,9 @@ const (
 )
 
 var (
-	ErrBodyIsNil = errors.New("body is nil")
-	// service端发生异常导致未返回数据
+	ErrBodyIsNil         = errors.New("body is nil")
 	ErrServicesException = errors.New("services exception")
-	// 404 not found error
-	ErrNotFound = errors.New("not found")
+	ErrNotFound          = errors.New("not found")
 )
 
 type Response struct {
